@@ -46,7 +46,7 @@ h1, h2, h3 { line-height: 1.12; }
 .lang-button:hover { background: #e5efe6; border-color: #a8c3b0; }
 .hero-actions { display: flex; justify-content: center; align-items: center; gap: .65rem; flex-wrap: wrap; margin-top: 1.15rem; }
 .result-actions { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
-.footer-links { display: flex; align-items: center; gap: 1.25rem; font-size: .93rem; }
+.footer-links { display: flex; align-items: center; gap: .5rem 1.25rem; flex-wrap: wrap; font-size: .93rem; }
 .hero { padding: clamp(2rem, 5vw, 4.4rem) 0 2.2rem; background: radial-gradient(ellipse at 78% 5%, #e3f0e0 0%, transparent 58%), #f2f6ed; border-bottom: 1px solid var(--line); }
 .hero-title { max-width: 61rem; margin: 0 auto 2.7rem; text-align: center; }
 h1, .section-heading h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.055em; }
@@ -140,7 +140,7 @@ h1 { font-size: clamp(3.6rem, 8vw, 6.15rem); line-height: .96; margin-bottom: .9
 .citation-copy:hover { background: #e7f1e7; }
 .citation-code { margin: 0; padding: clamp(.75rem,2vw,1.4rem); border: 1px solid var(--line); border-radius: .6rem; background: #edf3eb; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .86rem; }
 .site-footer { background: #edf3eb; border-top: 1px solid var(--line); }
-.footer-row { display: flex; justify-content: space-between; align-items: center; min-height: 5.4rem; }
+.footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .65rem 1.25rem; padding-block: 1rem; min-height: 5.4rem; }
 .footer-row > a { font-size: .93rem; }
 dialog { color: var(--ink); background: var(--white); border: 1px solid #c3d7c7; border-radius: .8rem; width: min(90vw, 62rem); max-height: 90vh; padding: 1.1rem; box-shadow: 0 1rem 4rem #071c1466; }
 dialog::backdrop { background: #14251bc7; }
@@ -158,9 +158,9 @@ dialog::backdrop { background: #14251bc7; }
 }
 @media (max-width: 35rem) {
   .shell { width: calc(100% - 1.6rem); }
-  .navbar { min-height: 3.75rem; gap: .45rem; grid-template-columns: 1fr auto; }
-  .navbar nav { grid-row: 2; grid-column: 1/-1; gap: .32rem .85rem; padding: .05rem 0 .6rem; }
-  .header-actions { grid-column: 2; grid-row: 1; gap: .35rem; }
+  .navbar { min-height: 3.75rem; gap: .45rem; grid-template-columns: 1fr; padding-block: .6rem; }
+  .navbar nav { grid-row: 3; grid-column: 1/-1; justify-content: flex-start; gap: .32rem .85rem; padding: .1rem 0 .25rem; }
+  .header-actions { grid-column: 1/-1; grid-row: 2; justify-self: start; gap: .35rem; }
   .header-actions .button { min-height: 2.1rem; padding: .3rem .6rem; font-size: .8rem; }
   .hero-title { margin-bottom: 1.6rem; }
   .featured, .demo-stage { padding: .55rem; }
