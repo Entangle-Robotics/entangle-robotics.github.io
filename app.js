@@ -5,8 +5,8 @@ const byId = (id) => document.getElementById(id);
 let playingGroup = null;
 
 const BLOG_URLS = {
-  en: 'https://www.motubrain.com/en/blog/motubrain-2/',
-  zh: 'https://www.motubrain.com/zh/blog/motubrain-2/'
+  en: 'https://www.motubrain.com/en/blog/entangle/',
+  zh: 'https://www.motubrain.com/zh/blog/entangle/'
 };
 
 const I18N = {
@@ -17,6 +17,7 @@ const I18N = {
     langToggleAria: '切换到中文',
     ui: {
       'skip': 'Skip to content',
+      'nav.method': 'Method',
       'nav.task': 'Task-OOD',
       'nav.context': 'Context-OOD',
       'nav.additional': 'Additional demos',
@@ -24,10 +25,14 @@ const I18N = {
       'nav.dataset': 'Dataset',
       'nav.results': 'Results',
       'cta.blog': 'Tech Blog',
-      'cta.blog_full': 'Tech Blog (Motubrain 2.0)',
-      'cta.paper': 'Paper PDF',
+      'cta.blog_full': 'Tech Blog (Entangle)',
+      'cta.paper': 'arXiv',
+      'cta.code': 'Code (GitHub)',
+      'cta.weights': 'Weights (Hugging Face)',
       'cta.read_paper': 'Read the paper',
       'cta.read_blog': 'Read tech blog',
+      'section.method.title': 'Method',
+      'section.method.desc': 'Entangle conditions the shared Motubrain 2.0 world–action model on a sliding human reference window with temporal-offset 3D RoPE, then replans online via Adaptive Horizon.',
       'hero.subtitle': 'Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts',
       'hero.affiliations': 'Tsinghua University, GensPI Technology, Motubrain',
       'hero.equal': '<sup>*</sup> Equal contribution',
@@ -105,17 +110,22 @@ const I18N = {
     langToggleAria: 'Switch to English',
     ui: {
       'skip': '跳转到正文',
+      'nav.method': '方法原理',
       'nav.task': '任务泛化 (Task-OOD)',
       'nav.context': '场景泛化 (Context-OOD)',
       'nav.additional': '更多演示',
       'nav.robotwin': 'RoboTwin 仿真',
       'nav.dataset': '配对数据集',
       'nav.results': '实验结果',
-      'cta.blog': '技术博客',
-      'cta.blog_full': '技术博客 (Motubrain 2.0)',
-      'cta.paper': '论文 PDF',
-      'cta.read_paper': '阅读论文',
-      'cta.read_blog': '阅读技术博客',
+      'cta.blog': '官网博客',
+      'cta.blog_full': '官网博客 (Entangle)',
+      'cta.paper': 'arXiv 论文',
+      'cta.code': '开源代码 (GitHub)',
+      'cta.weights': '开源权重 (HF)',
+      'cta.read_paper': '阅读 arXiv 论文',
+      'cta.read_blog': '阅读官网博客',
+      'section.method.title': '方法原理',
+      'section.method.desc': 'Entangle 基于共享的 Motubrain 2.0 世界-动作模型，通过滑动人类参考视频窗口与时间偏移 3D RoPE 注入上下文，并在在线执行中通过自适应执行步长闭环重规划。',
       'hero.subtitle': '面向未见任务与场景的人类视频上下文世界-动作模型规模化扩展',
       'hero.affiliations': '清华大学，生数科技，Motubrain',
       'hero.equal': '<sup>*</sup> 共同第一作者',
@@ -647,6 +657,7 @@ function applyLanguage(lang) {
   }
 
   byId('featured-player')?.refreshLocale?.();
+  window.renderEntangleMethod?.(lang);
   document.querySelectorAll('[data-demo-group]').forEach(showDemos);
   showDataset(activeDatasetGroup);
 

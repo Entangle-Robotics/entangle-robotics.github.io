@@ -6,9 +6,11 @@
   <meta name="description" content="Entangle learns robot behavior from human video. Explore real-robot and RoboTwin rollouts, Context-OOD transfer, and paired training data.">
   <title>Entangle · Human-Video In-Context World-Action Models</title>
   <link rel="icon" type="image/png" href="assets/entangle-mark.png">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="method.css?v=1">
   <script defer src="assets/library.js?v=13"></script>
-  <script defer src="app.js?v=7"></script>
+  <script defer src="method.js?v=1"></script>
+  <script defer src="app.js?v=8"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -16,6 +18,7 @@
     <div class="shell navbar">
       <a class="wordmark" href="#" aria-label="Entangle home"><img class="brand-mark" src="assets/entangle-mark.png" alt="" width="24" height="24">Entangle</a>
       <nav aria-label="Sections">
+        <a href="#method" data-i18n="nav.method">Method</a>
         <a href="#demos" data-i18n="nav.task">Task-OOD</a>
         <a href="#context-ood" data-i18n="nav.context">Context-OOD</a>
         <a href="#additional-demos" data-i18n="nav.additional">Additional demos</a>
@@ -24,8 +27,8 @@
         <a href="#results" data-i18n="nav.results">Results</a>
       </nav>
       <div class="header-actions">
-        <a class="button blog-button" data-blog-link data-i18n="cta.blog" href="https://www.motubrain.com/en/blog/motubrain-2/" target="_blank" rel="noopener">Tech Blog</a>
-        <a class="button paper-button" data-i18n="cta.paper" href="https://arxiv.org/pdf/2611.28732" target="_blank" rel="noopener">Paper PDF</a>
+        <a class="button blog-button" data-blog-link data-i18n="cta.blog" href="https://www.motubrain.com/en/blog/entangle/" target="_blank" rel="noopener">Tech Blog</a>
+        <a class="button paper-button" data-i18n="cta.paper" href="https://arxiv.org/abs/2611.28732" target="_blank" rel="noopener">arXiv</a>
         <button class="button lang-button" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
       </div>
     </div>
@@ -55,8 +58,10 @@
           <p class="affiliations" data-i18n="hero.affiliations">Tsinghua University, GensPI Technology, Motubrain</p>
           <p class="equal-contribution" data-i18n-html="hero.equal"><sup>*</sup> Equal contribution</p>
           <div class="hero-actions">
-            <a class="button paper-button" data-i18n="cta.paper" href="https://arxiv.org/pdf/2611.28732" target="_blank" rel="noopener">Paper PDF</a>
-            <a class="button blog-button" data-blog-link data-i18n="cta.blog_full" href="https://www.motubrain.com/en/blog/motubrain-2/" target="_blank" rel="noopener">Tech Blog (Motubrain 2.0)</a>
+            <a class="button paper-button" data-i18n="cta.paper" href="https://arxiv.org/abs/2611.28732" target="_blank" rel="noopener">arXiv</a>
+            <a class="button blog-button" data-i18n="cta.code" href="https://github.com/shengshu-ai/Motubrain-2.0" target="_blank" rel="noopener">Code (GitHub)</a>
+            <a class="button blog-button" data-i18n="cta.weights" href="https://huggingface.co/GensPI/Motubrain2.0-ICL-Distill" target="_blank" rel="noopener">Weights (Hugging Face)</a>
+            <a class="button blog-button" data-blog-link data-i18n="cta.blog_full" href="https://www.motubrain.com/en/blog/entangle/" target="_blank" rel="noopener">Tech Blog (Entangle)</a>
           </div>
         </div>
         <div class="featured">
@@ -74,6 +79,14 @@
       <div><strong>69.52<span>%</span></strong><p data-i18n="stats.robotwin">Success rate on RoboTwin</p></div>
       <div><strong>21,269</strong><p data-i18n="stats.dataset">Paired episodes in Ent-Dataset</p></div>
     </div>
+
+    <section class="shell section entangle-project method-section" id="method" aria-labelledby="method-heading">
+      <div class="section-heading">
+        <h2 id="method-heading" data-i18n="section.method.title">Method</h2>
+        <p data-i18n="section.method.desc">Entangle conditions the shared Motubrain 2.0 world–action model on a sliding human reference window with temporal-offset 3D RoPE, then replans online via Adaptive Horizon.</p>
+      </div>
+      <div id="method-diagrams"></div>
+    </section>
 
     <section class="shell section demos-section" id="demos" data-demo-group="task" aria-labelledby="demos-heading">
       <div class="section-heading">
@@ -170,8 +183,10 @@
           <h3 data-i18n="results.copy.title">Aligned data improves task following</h3>
           <p data-i18n="results.copy.body">Entangle learns joint video–action prediction from temporally aligned human and robot sequences. At deployment, a human video specifies the procedure and the robot replans from its current observations.</p>
           <div class="result-actions">
-            <a class="button paper-button" data-i18n="cta.read_paper" href="https://arxiv.org/pdf/2611.28732" target="_blank" rel="noopener">Read the paper</a>
-            <a class="button blog-button" data-blog-link data-i18n="cta.read_blog" href="https://www.motubrain.com/en/blog/motubrain-2/" target="_blank" rel="noopener">Read tech blog</a>
+            <a class="button paper-button" data-i18n="cta.read_paper" href="https://arxiv.org/abs/2611.28732" target="_blank" rel="noopener">Read the paper</a>
+            <a class="button blog-button" data-i18n="cta.code" href="https://github.com/shengshu-ai/Motubrain-2.0" target="_blank" rel="noopener">Code (GitHub)</a>
+            <a class="button blog-button" data-i18n="cta.weights" href="https://huggingface.co/GensPI/Motubrain2.0-ICL-Distill" target="_blank" rel="noopener">Weights (Hugging Face)</a>
+            <a class="button blog-button" data-blog-link data-i18n="cta.read_blog" href="https://www.motubrain.com/en/blog/entangle/" target="_blank" rel="noopener">Read tech blog</a>
           </div>
         </div>
       </div>
@@ -196,8 +211,10 @@
     <div class="shell footer-row">
       <span class="wordmark"><img class="brand-mark" src="assets/entangle-mark.png" alt="" width="24" height="24">Entangle</span>
       <div class="footer-links">
-        <a data-blog-link data-i18n="cta.blog" href="https://www.motubrain.com/en/blog/motubrain-2/" target="_blank" rel="noopener">Tech Blog</a>
-        <a data-i18n="cta.paper" href="https://arxiv.org/pdf/2611.28732" target="_blank" rel="noopener">Paper PDF</a>
+        <a data-i18n="cta.paper" href="https://arxiv.org/abs/2611.28732" target="_blank" rel="noopener">arXiv</a>
+        <a data-i18n="cta.code" href="https://github.com/shengshu-ai/Motubrain-2.0" target="_blank" rel="noopener">Code (GitHub)</a>
+        <a data-i18n="cta.weights" href="https://huggingface.co/GensPI/Motubrain2.0-ICL-Distill" target="_blank" rel="noopener">Weights (Hugging Face)</a>
+        <a data-blog-link data-i18n="cta.blog" href="https://www.motubrain.com/en/blog/entangle/" target="_blank" rel="noopener">Tech Blog</a>
       </div>
     </div>
   </footer>
